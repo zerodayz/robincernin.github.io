@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="w3-my-row w3-my-section" id="start">
+    <div>
+        <div class="post-crumb"><a href="/">Home</a> / <a href="{{ .Parent.RelPermalink }}">Categories</a> / {{ .Title }}</div>
+        {{ partial "categories.html" . }}
+    </div>
+    <div>
+        <h1 class="w3-my-title">{{ .Title }}</h1>
+        <hr class="w3-my-rule">
+        {{ range .Pages }}
+            {{ .Render "summary"}}
+        {{ end }}
+    </div>
+</section>
+{{ end }}

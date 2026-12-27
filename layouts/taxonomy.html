@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="w3-my-row w3-my-section" id="start">
+    <div class="post-crumb"><a href="/">Home</a> / {{ .Title }}</div>
+    <div>
+        <h1 class="w3-my-title">{{ .Title }}</h1>
+        <hr class="w3-my-rule">
+        <ul class="w3-my-catlist">
+            {{ range .Data.Terms.ByCount }}
+            <li>
+                <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+                <span class="post-meta">{{ .Count }} {{ if eq .Count 1 }}post{{ else }}posts{{ end }}</span>
+            </li>
+            {{ end }}
+        </ul>
+    </div>
+</section>
+{{ end }}

@@ -1,3 +1,7 @@
 baseURL = 'https://robincernin.com'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Robin Černín.'
+
+# Posts are grouped by category only (no tags)
+[taxonomies]
+  category = 'categories'

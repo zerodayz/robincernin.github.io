@@ -1,6 +1,7 @@
 ---
 title: Introduction
 date: 2022-06-06T10:00:31+10:00
+categories: ["Personal"]
 ---
 My name is Robin Černín and I live and work currently in
 Brisbane, Australia. My career has been previously focused on

@@ -1,5 +1,13 @@
 {{ define "main" }}
+<section class="w3-my-row w3-my-section">
+    <div>
+        <h2 class="w3-my-label">Posts</h2>
+        {{ partial "categories.html" . }}
+    </div>
+    <div>
     {{ range .Pages }}
         {{ .Render "summary"}}
     {{ end }}
+    </div>
+</section>
 {{ end }}

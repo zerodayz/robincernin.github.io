@@ -1,9 +1,13 @@
 {{ define "main" }}
-<div class="w3-content w3-padding w3-justify w3-text-my w3-padding-top-64" id="start">
-    <h2><a class="w3-hover-opacity" style="cursor:pointer;text-decoration: none" onclick="window.history.back()">←</a> {{ .Title }}</h2>
-    <hr style="width:200px">
-    <p>
-        {{ .Content }}
-    </p>
-</div>
+<article class="w3-my-row w3-my-section" id="start">
+    <div class="post-crumb"><a href="/">Home</a> / {{ .Title }}</div>
+    <div>
+        <h1 class="w3-my-title">{{ .Title }}</h1>
+        <hr class="w3-my-rule">
+        {{ partial "post-meta.html" . }}
+        <div class="post-content">
+            {{ .Content }}
+        </div>
+    </div>
+</article>
 {{ end }}

@@ -1,0 +1,7 @@
+{{ with site.Taxonomies.categories }}
+<ul class="w3-my-cats">
+    {{ range .ByCount }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span>{{ .Count }}</span></li>
+    {{ end }}
+</ul>
+{{ end }}
