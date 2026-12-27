@@ -9,7 +9,6 @@
 {{ $styles := resources.Get "css/w3.css" | minify }}
 {{ $picture_of_me := resources.Get "images/picture_of_me.png" }}
 {{ $picture_large := $picture_of_me.Resize "720x" }}
-{{ $picture_small := $picture_of_me.Resize "288x" }}
 {{ $font_latin := resources.Get "fonts/montserrat-latin.woff2" }}
 {{ $font_latin_ext := resources.Get "fonts/montserrat-latin-ext.woff2" }}
 <link rel="stylesheet" href="{{ $styles.Permalink }}" media="screen">
@@ -82,7 +81,7 @@
     .w3-my-hero {
         padding: 72px 0 16px 0;
     }
-    .w3-my-hero .w3-my-row, .w3-my-brandbar .w3-my-row {
+    .w3-my-hero .w3-my-row {
         align-items: center;
     }
     .w3-my-name {
@@ -97,18 +96,8 @@
         margin: 16px 0 0 0;
     }
 
-    /* Header on post pages: the same header, small */
-    .w3-my-brandbar {
-        padding: 28px 0;
-    }
-    .w3-my-brand {
-        font-size: 24px;
-        font-weight: 500;
+    .w3-my-name a {
         text-decoration: none;
-    }
-    .w3-my-brandbar .w3-my-tagline {
-        font-size: 13px;
-        margin-top: 2px;
     }
 
     /* Post list on the home page */
@@ -272,8 +261,6 @@
         .w3-my-hero {padding: 40px 0 8px 0}
         .w3-my-hero img {width: 200px; margin-bottom: 24px}
         .w3-my-name {font-size: 40px}
-        .w3-my-brandbar {padding: 20px 0}
-        .w3-my-brandbar img {width: 96px; margin-bottom: 8px}
         .post-crumb {margin-top: 0}
         .w3-my-cats li {display: inline-block; margin-right: 20px}
         .w3-my-title {font-size: 30px}
@@ -282,26 +269,21 @@
 </head>
 <body class="w3-my-black">
 
-{{ if .IsHome }}
-<!-- Header: home page -->
+<!-- Header: the same on every page. Away from the home page, the portrait and name link back to it -->
 <header class="w3-my-gray w3-my-hero">
     <div class="w3-my-row">
+        {{ if .IsHome }}
         <img src="{{ $picture_large.Permalink }}" alt="Picture of Robin Černín" width="240" height="171" class="w3-image">
         <div>
             <h1 class="w3-my-name">Robin Černín<span class="w3-my-dot">.</span></h1>
             <p class="w3-my-tagline">Principal Software Maintenance Engineer at Red Hat.</p>
         </div>
-    </div>
-</header>
-{{ else }}
-<!-- Header: post pages -->
-<header class="w3-my-gray w3-my-brandbar">
-    <div class="w3-my-row">
-        <a href="/"><img src="{{ $picture_small.Permalink }}" alt="Picture of Robin Černín" width="120" height="86" class="w3-image"></a>
+        {{ else }}
+        <a href="/"><img src="{{ $picture_large.Permalink }}" alt="Picture of Robin Černín" width="240" height="171" class="w3-image"></a>
         <div>
-            <a href="/" class="w3-my-brand">Robin Černín<span class="w3-my-dot">.</span></a>
+            <p class="w3-my-name"><a href="/">Robin Černín<span class="w3-my-dot">.</span></a></p>
             <p class="w3-my-tagline">Principal Software Maintenance Engineer at Red Hat.</p>
         </div>
+        {{ end }}
     </div>
 </header>
-{{ end }}
